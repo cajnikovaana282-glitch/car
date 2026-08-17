@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КарФейс — премиальный детейлинг и автосервис</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Дополнительные стили для секции контактов (без карты) */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .contact-card {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #ff6b00;
+        }
+
+        .contact-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #111;
+        }
+
+        .contact-card p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .contact-actions {
+            text-align: center;
+        }
+
+        .contact-actions .btn {
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <!-- ЗАМЕНИТЕ НА СВОЙ ЛОГОТИП -->
+                <img src="logo.png" alt="Логотип" class="logo-img" style="display: none;">
+                <span class="logo-text">КарФейс</span>
+            </a>
+
+            <nav class="nav">
+                <a href="#hero" class="nav-link">Главная</a>
+                <a href="#catalog" class="nav-link">Услуги</a>
+                <a href="#process" class="nav-link">Процесс</a>
+                <a href="#gallery" class="nav-link">Галерея</a>
+                <a href="#reviews" class="nav-link">Отзывы</a>
+                <a href="#contact" class="nav-link">Контакты</a>
+            </nav>
+
+            <div class="header-actions">
+                <input type="text" id="searchInput" class="search-input" placeholder="Поиск услуг...">
+            </div>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero" id="hero">
+        <div class="container hero-content">
+            <h1 class="hero-title">Идеальный вид вашего автомобиля</h1>
+            <p class="hero-subtitle">Профессиональная мойка, полировка, химчистка и шиномонтаж.<br>Рейтинг 4.6 на Яндекс Картах.</p>
+            <div class="hero-buttons">
+                <a href="#catalog" class="btn btn-primary">Смотреть услуги</a>
+                <a href="#" class="btn btn-outline open-booking">Записаться</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРЕИМУЩЕСТВА -->
+    <section class="features" id="about">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Почему мы</h2>
+            <div class="features-grid">
+                <div class="feature-item animate-on-scroll">
+                    <svg class="feature-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1 .4-1 1v10c0 .6.4 1 1 1h2"></path>
+                        <circle cx="7" cy="17" r="2"></circle>
+                        <path d="M9 17h6"></path>
+                        <circle cx="17" cy="17" r="2"></circle>
+                    </svg>
+                    <h3>Премиальный детейлинг</h3>
+                    <p>Полировка, керамика, защита кузова</p>
+                </div>
+                <div class="feature-item animate-on-scroll">
+                    <svg class="feature-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                    </svg>
+                    <h3>Трёхфазная мойка</h3>
+                    <p>Идеальная чистота кузова и салона</p>
+                </div>
+                <div class="feature-item animate-on-scroll">
+                    <svg class="feature-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <h3>Шиномонтаж</h3>
+                    <p>Балансировка, ремонт шин, правка дисков</p>
+                </div>
+                <div class="feature-item animate-on-scroll">
+                    <svg class="feature-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                        <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                        <line x1="6" y1="1" x2="6" y2="4"></line>
+                        <line x1="10" y1="1" x2="10" y2="4"></line>
+                        <line x1="14" y1="1" x2="14" y2="4"></line>
+                    </svg>
+                    <h3>Зона ожидания</h3>
+                    <p>Уютный лаунж с кофе и аквариумом</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАТАЛОГ УСЛУГ -->
+    <section class="catalog" id="catalog">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Услуги и цены</h2>
+
+            <div class="filters animate-on-scroll">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="Мойка">Мойка</button>
+                <button class="filter-btn" data-filter="Полировка">Полировка</button>
+                <button class="filter-btn" data-filter="Химчистка">Химчистка</button>
+                <button class="filter-btn" data-filter="Шиномонтаж">Шиномонтаж</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ПРОЦЕСС РАБОТЫ -->
+    <section class="process" id="process">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Как мы работаем</h2>
+            <div class="process-steps">
+                <div class="step animate-on-scroll">
+                    <div class="step-number">01</div>
+                    <h3>Запись</h3>
+                    <p>Оставьте заявку по телефону или в мессенджерах</p>
+                </div>
+                <div class="step animate-on-scroll">
+                    <div class="step-number">02</div>
+                    <h3>Диагностика</h3>
+                    <p>Оцениваем состояние и подбираем услуги</p>
+                </div>
+                <div class="step animate-on-scroll">
+                    <div class="step-number">03</div>
+                    <h3>Выполнение</h3>
+                    <p>Качественно выполняем все работы</p>
+                </div>
+                <div class="step animate-on-scroll">
+                    <div class="step-number">04</div>
+                    <h3>Выдача</h3>
+                    <p>Передаём автомобиль и консультируем</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ГАЛЕРЕЯ -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Наши работы</h2>
+            <div class="gallery-grid">
+                <!-- ЗАМЕНИТЕ НА СВОИ ФОТО -->
+                <div class="gallery-item animate-on-scroll" style="background-image: url('https://placehold.co/400x300/f5f5f5/333333?text=Работа+1')"></div>
+                <div class="gallery-item animate-on-scroll" style="background-image: url('https://placehold.co/400x300/f5f5f5/333333?text=Работа+2')"></div>
+                <div class="gallery-item animate-on-scroll" style="background-image: url('https://placehold.co/400x300/f5f5f5/333333?text=Работа+3')"></div>
+                <div class="gallery-item animate-on-scroll" style="background-image: url('https://placehold.co/400x300/f5f5f5/333333?text=Работа+4')"></div>
+                <div class="gallery-item animate-on-scroll" style="background-image: url('https://placehold.co/400x300/f5f5f5/333333?text=Работа+5')"></div>
+                <div class="gallery-item animate-on-scroll" style="background-image: url('https://placehold.co/400x300/f5f5f5/333333?text=Работа+6')"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Отзывы клиентов</h2>
+            <div class="reviews-grid">
+                <div class="review-card animate-on-scroll">
+                    <p class="review-text">«Качественно помыли машину, глаза радовались когда села в неё»</p>
+                    <p class="review-author">— Ника Лепешкина</p>
+                </div>
+                <div class="review-card animate-on-scroll">
+                    <p class="review-text">«Отличный детейлинг, постоянно езжу к вам! Комфортная зона ожидания»</p>
+                    <p class="review-author">— Андрей Шолохов</p>
+                </div>
+                <div class="review-card animate-on-scroll">
+                    <p class="review-text">«Ребята молодцы. Сделали комплекс, защиту кузова, химчистку сидений»</p>
+                    <p class="review-author">— Николай К.</p>
+                </div>
+                <div class="review-card animate-on-scroll">
+                    <p class="review-text">«Сделали химчистку заднего дивана быстро и качественно, ещё и помыли авто в подарок»</p>
+                    <p class="review-author">— Зуфар В.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ (БЕЗ КАРТЫ) -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Контакты</h2>
+            <div class="contact-grid">
+                <div class="contact-card animate-on-scroll">
+                    <div class="contact-icon">📍</div>
+                    <h3>Адрес</h3>
+                    <p>ул. 40 лет Победы, 19,<br>Тольятти</p>
+                </div>
+                <div class="contact-card animate-on-scroll">
+                    <div class="contact-icon">📞</div>
+                    <h3>Телефон</h3>
+                    <p>+7 (927) 892-27-22</p>
+                </div>
+                <div class="contact-card animate-on-scroll">
+                    <div class="contact-icon">🕒</div>
+                    <h3>Режим работы</h3>
+                    <p>Ежедневно<br>9:00 – 20:00</p>
+                </div>
+                <div class="contact-card animate-on-scroll">
+                    <div class="contact-icon">💬</div>
+                    <h3>Мессенджеры</h3>
+                    <p>WhatsApp, Viber,<br>Telegram, VK</p>
+                </div>
+            </div>
+            <div class="contact-actions animate-on-scroll">
+                <a href="#" class="btn btn-primary open-booking">Записаться онлайн</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>КарФейс</h3>
+                    <p>Премиальный детейлинг-центр в Тольятти</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Навигация</h3>
+                    <a href="#hero" class="footer-link">Главная</a>
+                    <a href="#catalog" class="footer-link">Услуги</a>
+                    <a href="#reviews" class="footer-link">Отзывы</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Соцсети</h3>
+                    <p>VK | Telegram | WhatsApp</p>
+                </div>
+            </div>
+            <p style="text-align: center; color: #999; margin-top: 20px;">© 2026 КарФейс — детейлинг и автосервис</p>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО ЗАПИСИ -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <span class="close" id="closeBookingModal">&times;</span>
+            <h2>Запись на сервис</h2>
+            <form id="bookingForm" action="https://formspree.io/f/xjybarjo" method="POST">
+                <div class="form-group">
+                    <label for="bookingName">Ваше имя</label>
+                    <input type="text" id="bookingName" name="name" required placeholder="Иван">
+                </div>
+                <div class="form-group">
+                    <label for="bookingPhone">Телефон</label>
+                    <input type="tel" id="bookingPhone" name="phone" required placeholder="+7 (___) ___-__-__">
+                </div>
+                <div class="form-group">
+                    <label for="bookingService">Услуга</label>
+                    <select id="bookingService" name="service" required>
+                        <option value="">Выберите услугу</option>
+                        <option value="Мойка">Комплексная мойка седан (A, B) — 1100 ₽</option>
+                        <option value="Мойка">Комплексная мойка седан/паркетник (C, D, E) — 1200 ₽</option>
+                        <option value="Мойка">Комплексная мойка седан/джип (S) — 1400 ₽</option>
+                        <option value="Полировка">Полировка автомобиля — 10000 ₽</option>
+                        <option value="Химчистка">Химчистка автомобиля — 4000 ₽</option>
+                        <option value="Шиномонтаж">Шиномонтаж (1 колесо) — 1000 ₽</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookingDate">Дата</label>
+                        <input type="date" id="bookingDate" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingTime">Время</label>
+                        <input type="time" id="bookingTime" name="time" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="bookingComment">Комментарий</label>
+                    <textarea id="bookingComment" name="comment" rows="3" placeholder="Дополнительные пожелания..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Отправить заявку</button>
+            </form>
+            <div id="bookingSuccess" style="display:none; text-align:center; padding:20px;">
+                <h3>Спасибо!</h3>
+                <p>Мы свяжемся с вами в ближайшее время.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
